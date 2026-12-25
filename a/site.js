@@ -13,7 +13,7 @@ function mark(){const h=innerHeight,y=scrollY;nav.classList.toggle('up',y>40);
  const s=st.getBoundingClientRect();tp=cl(-s.top/(s.height-h));
  const d=duo.getBoundingClientRect();duo.style.setProperty('--d',(1-ez(cl((h*.98-d.top)/(h*.5)))).toFixed(3));
  let n=0;sp.forEach((l,i)=>{if(l.getBoundingClientRect().top<h*.62)n=i+1});sp.forEach((l,i)=>l.classList.toggle('on',i==Math.max(0,n-1)));
- if(innerWidth>820&&!calm){file.dataset.n=n}else file.dataset.n=4;const k=+file.dataset.n;$$('.x',file).forEach(x=>x.classList.toggle('ok',k>=+x.dataset.at));
+ if(innerWidth>820&&!calm){file.dataset.n=n}else file.dataset.n=3;const k=+file.dataset.n;$$('.x',file).forEach(x=>x.classList.toggle('ok',k>=+x.dataset.at));
  if(!matchMedia('(hover:hover)').matches)sec.forEach(l=>{const r=l.getBoundingClientRect(),c=(r.top+r.bottom)/2;l.classList.toggle('on',c>h*.36&&c<h*.52)});
  if(!run){run=1;requestAnimationFrame(tick)}}
 function tick(){p+=(tp-p)*.14;cx+=(mx-cx)*.08;cy+=(my-cy)*.08;
@@ -49,8 +49,8 @@ function liq(pm,goal){const c=document.createElement('canvas');c.width=W;c.heigh
  new IntersectionObserver(([e])=>{const o=e.isIntersecting;if(o&&!on){on=1;last=performance.now();requestAnimationFrame(step)}else if(!o)on=0}).observe(pm)}
 if(!calm){vi.onload=()=>{const t0=performance.now();liq($('#ho .pm'),n=>n-t0>1750?1:0);liq($('.big .pm'),()=>cl((p-.74)/.17))};vi.src='/a/vide.webp'}
 /* formulaire */
-const fm=$('#fm'),ml=$('#ml'),ms=$('.ms'),rd=$$('[name=profile]',fm),lab=()=>ml.textContent=ml.dataset[rd[0].checked?'s':'o'];rd.forEach(r=>r.onchange=lab);
-$$('[data-who]').forEach(a=>a.addEventListener('click',()=>{rd[a.dataset.who=='s'?0:1].checked=true;lab()}));
+const fm=$('#fm'),ml=$('#ml'),ms=$('.ms'),rd=$$('[name=profile]',fm),lab=()=>ml.textContent=ml.dataset[rd[0].checked?'o':'s'];rd.forEach(r=>r.onchange=lab);
+$$('[data-who]').forEach(a=>a.addEventListener('click',()=>{rd[a.dataset.who=='s'?1:0].checked=true;lab()}));
 const say=(k,c)=>{ms.textContent=ms.dataset[k];ms.className='ms '+c};
 fm.addEventListener('input',e=>e.target.classList.remove('bad'));
 fm.addEventListener('submit',async e=>{e.preventDefault();const bad=$$('[required]',fm).filter(i=>{const b=!i.value.trim()||!i.checkValidity();i.classList.toggle('bad',b);i.setAttribute('aria-invalid',b);return b});if(bad.length){say('rq','ko');bad[0].focus();return}
