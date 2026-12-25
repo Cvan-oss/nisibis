@@ -21,7 +21,7 @@ function tick(){p+=(tp-p)*.14;cx+=(mx-cx)*.08;cy+=(my-cy)*.08;
   /* le premier module est centre, puis laisse la place au second */
   bl.style.transform='translateX('+(27.65*(1-r2)*2.2368-gap*r2).toFixed(2)+'%) scale('+(1+(innerWidth<821?.5:0)*(1-r2)).toFixed(3)+')';
   br.style.transform='translateX('+(gap+(1-r2)*16).toFixed(2)+'%)';br.style.opacity=cl((r2-.5)/.45);bm.style.opacity=m;bm.style.transform='scale('+(.86+.14*m)+')';
-  big.classList.toggle('on',p>.8);[[0,.31],[.31,.56],[.56,.9]].forEach(([u,v],i)=>tk[i].style.setProperty('--f',cl((p-u)/(v-u)).toFixed(3)));const a=p<.31?0:p<.56?1:2;ph.forEach((l,i)=>{l.classList.toggle('on',i==a);l.classList.toggle('was',i<a)});
+  big.classList.toggle('on',p>.8);[[0,.31],[.31,.6],[.6,.9]].forEach(([u,v],i)=>tk[i].style.setProperty('--f',cl((p-u)/(v-u)).toFixed(3)));const a=p<.31?0:p<.6?1:2;ph.forEach((l,i)=>{l.classList.toggle('on',i==a);l.classList.toggle('was',i<a)});
   if(ready&&innerWidth>820){hj.style.transform='translateY('+(scrollY*.05).toFixed(1)+'px)';[7,13,7].forEach((k,i)=>{hp[i].style.animation='none';hp[i].style.transform='translate('+(cx*k).toFixed(2)+'px,'+(cy*k*.6).toFixed(2)+'px)'})}}
  if(Math.abs(tp-p)>.0004||Math.abs(mx-cx)>.004||Math.abs(my-cy)>.004)requestAnimationFrame(tick);else run=0}
 if(calm)ph.forEach(l=>l.classList.add('on'));
