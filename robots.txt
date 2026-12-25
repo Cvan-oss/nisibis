@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nisibispartners.com/sitemap.xml
