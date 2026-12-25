@@ -28,6 +28,26 @@ if(calm)ph.forEach(l=>l.classList.add('on'));
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 if(matchMedia('(hover:hover)').matches){addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!run){run=1;requestAnimationFrame(tick)}},{passive:true});
  $$('.si').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}))}
+
+/* liquide : l'anneau est plein par defaut, on dessine le verre vide au-dessus de la surface */
+const W=267,H=685,GX=17,GR=191,TOP=118,BOT=640,vi=new Image();
+function liq(pm,goal){const c=document.createElement('canvas');c.width=W;c.height=H;c.className='lq';pm.insertBefore(c,$('u',pm));
+ const g=c.getContext('2d');let l=0,v=0,s=0,sv=0,am=0,on=0,last=0;
+ const wave=(x,t,k)=>{const u=(x-GX)/(GR-GX);return BOT-(BOT-TOP)*l+s*(u-.5)+am*(Math.sin(u*4.6+t*2+k)*.78+Math.sin(u*7.8-t*2.7+k*1.7)*.22)};
+ function draw(t){g.clearRect(0,0,W,H);if(l>.004){const p=(k,a)=>{g.beginPath();g.moveTo(GX-4,wave(GX-4,t,k)-a);for(let x=GX;x<=GR+4;x+=6)g.lineTo(x,wave(x,t,k)-a)};
+   /* verre vide au-dessus de l'eau */
+   g.save();p(0,0);g.lineTo(GR+4,0);g.lineTo(GX-4,0);g.closePath();g.clip();g.drawImage(vi,0,0,W,H);g.restore();
+   /* fond de la surface, vu a travers le verre */
+   g.save();g.globalCompositeOperation='source-atop';g.beginPath();for(let x=GX-4;x<=GR+4;x+=6)g.lineTo(x,wave(x,t,0)+1);for(let x=GR+4;x>=GX-4;x-=6)g.lineTo(x,wave(x,t,1.5)-13);g.closePath();g.fillStyle='rgba(74,160,126,.5)';g.fill();
+   g.restore();
+   /* menisque */
+   g.save();g.beginPath();g.roundRect(GX+2,66,GR-GX-4,570,8);g.clip();p(0,0);g.lineWidth=1.9;g.strokeStyle='rgba(240,255,248,.85)';g.stroke();p(0,-4);g.lineWidth=4;g.strokeStyle='rgba(4,52,37,.2)';g.stroke();g.restore()}
+  else g.drawImage(vi,0,0,W,H)}
+ function step(n){if(!on)return;const dt=Math.min(.033,(n-last)/1000||.016);last=n;const e=goal(n);
+  v+=((e-l)*16-v*7.6)*dt;l=cl(l+v*dt,0,1);sv+=(-s*46-sv*2.6+v*210)*dt;s+=sv*dt;am+=((2.6+Math.min(10,Math.abs(v)*15))*(l>.004&&1)-am)*Math.min(1,dt*3);
+  draw(n/1000);requestAnimationFrame(step)}
+ new IntersectionObserver(([e])=>{const o=e.isIntersecting;if(o&&!on){on=1;last=performance.now();requestAnimationFrame(step)}else if(!o)on=0}).observe(pm)}
+if(!calm){vi.onload=()=>{const t0=performance.now();liq($('#ho .pm'),n=>n-t0>1750?1:0);liq($('.big .pm'),()=>cl((p-.74)/.17))};vi.src='/a/vide.webp'}
 /* formulaire */
 const fm=$('#fm'),ml=$('#ml'),ms=$('.ms'),rd=$$('[name=profile]',fm),lab=()=>ml.textContent=ml.dataset[rd[0].checked?'s':'o'];rd.forEach(r=>r.onchange=lab);
 $$('[data-who]').forEach(a=>a.addEventListener('click',()=>{rd[a.dataset.who=='s'?0:1].checked=true;lab()}));
