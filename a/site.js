@@ -6,14 +6,13 @@ bg.onclick=()=>menu(!mn.classList.contains('op'));mn.onclick=()=>menu(false);add
 /* apparitions */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.rv,.nm').forEach(e=>io.observe(e));
 /* defilement */
-const st=$('#story'),big=$('.big'),[bl,bm,br]=$$('.big>i'),ph=$$('.ph li'),duo=$('#duo'),tk=$$('.tk i'),file=$('#file'),sp=$$('.sp li'),sec=$$('.tr li'),end=$('#contact'),mb=$('#mb'),hj=$('#ho .jx'),hp=$$('#ho .jx>i');
+const st=$('#story'),big=$('.big'),[bl,bm,br]=$$('.big>i'),ph=$$('.ph li'),duo=$('#duo'),tk=$$('.tk i'),sp=$$('.sp li'),sec=$$('.tr li'),end=$('#contact'),mb=$('#mb'),hj=$('#ho .jx'),hp=$$('#ho .jx>i');
 let p=0,tp=0,mx=0,my=0,cx=0,cy=0,run=0,ready=0;setTimeout(()=>ready=1,2600);
 function mark(){const h=innerHeight,y=scrollY;nav.classList.toggle('up',y>40);
  mb.classList.toggle('sh',y>h*.9&&end.getBoundingClientRect().top>h*.8);
  const s=st.getBoundingClientRect();tp=cl(-s.top/(s.height-h));
  const d=duo.getBoundingClientRect();duo.style.setProperty('--d',(1-ez(cl((h*.98-d.top)/(h*.5)))).toFixed(3));
  let n=0;sp.forEach((l,i)=>{if(l.getBoundingClientRect().top<h*.62)n=i+1});sp.forEach((l,i)=>l.classList.toggle('on',i==Math.max(0,n-1)));
- if(innerWidth>820&&!calm){file.dataset.n=n}else file.dataset.n=3;const k=+file.dataset.n;$$('.x',file).forEach(x=>x.classList.toggle('ok',k>=+x.dataset.at));
  if(!matchMedia('(hover:hover)').matches)sec.forEach(l=>{const r=l.getBoundingClientRect(),c=(r.top+r.bottom)/2;l.classList.toggle('on',c>h*.36&&c<h*.52)});
  if(!run){run=1;requestAnimationFrame(tick)}}
 function tick(){p+=(tp-p)*.14;cx+=(mx-cx)*.08;cy+=(my-cy)*.08;
