@@ -100,3 +100,4 @@ html,body{overflow-x:clip}
 .c3{grid-template-columns:repeat(3,1fr)}.nt{margin:52px 0 28px;font-size:21px;line-height:1.45;max-width:34em}.nt b{font-weight:600}.go{margin-top:34px}
 .ow{padding-top:90px;padding-bottom:130px}.p3{grid-template-columns:repeat(3,1fr)}.fi[data-n="3"] .p3 i{background-position:0 0}#owner,#specialist{scroll-margin-top:0}#specialist{padding-top:110px;background:linear-gradient(var(--p),#e6eee5 30%,#e6eee5 72%,var(--p));padding-bottom:100px}.s4{margin-top:50px}
 @media(max-width:820px){.ey{font-size:17px;margin-bottom:12px}.e2{margin-top:48px}.c3{grid-template-columns:1fr;gap:30px}.nt{font-size:18px;margin:38px 0 24px}.ow{padding:50px 0 70px}#specialist{padding:70px 0}.s4{margin-top:20px}#owner,#specialist{scroll-margin-top:20px}}
+@media(min-width:821px) and (max-width:920px){.mn{gap:14px}.mn a{font-size:14px;white-space:nowrap}.mn a[href="#questions"]{display:none}.logo{white-space:nowrap}}
